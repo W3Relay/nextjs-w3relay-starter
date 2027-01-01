@@ -33,3 +33,4 @@ a { color: var(--accent); }
 .status:empty { display: none; }
 .status[data-state='success'] { color: #15803d; }
 .status[data-state='error'] { color: #b91c1c; }
+.demo { margin: 0; padding: 0.6rem 0.85rem; border-radius: 0.6rem; font-size: 0.9rem; background: color-mix(in srgb, var(--accent) 12%, transparent); }

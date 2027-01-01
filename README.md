@@ -4,6 +4,8 @@
 
 A Next.js App Router landing page with a working contact form. The form posts from the browser to W3Relay, so there is **no API route, Server Action or database**, and it keeps working with `output: 'export'`.
 
+**Live demo:** [w3relay.github.io/nextjs-w3relay-starter](https://w3relay.github.io/nextjs-w3relay-starter/). Sending is turned off in the demo; your own copy delivers every message.
+
 ## What you get
 
 - A one-page site with a styled, accessible contact form (light and dark mode)

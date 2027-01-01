@@ -5,6 +5,8 @@ import { useState, type FormEvent } from 'react';
 type Status = { state: 'idle' | 'pending' | 'success' | 'error'; message?: string };
 
 const ENDPOINT = 'https://api.w3relay.com/submit';
+// Demo mode (NEXT_PUBLIC_W3RELAY_DEMO=true) keeps the form visible but sends nothing.
+const DEMO = process.env.NEXT_PUBLIC_W3RELAY_DEMO === 'true';
 
 /**
  * W3Relay contact form. Posts from the browser (not an API route or Server Action),
@@ -17,6 +19,11 @@ export default function ContactForm() {
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
+    if (DEMO) {
+      form.reset();
+      setStatus({ state: 'success', message: 'Demo only: nothing was sent. In your own copy, this message goes to your inbox.' });
+      return;
+    }
     setStatus({ state: 'pending' });
 
     try {
@@ -39,6 +46,9 @@ export default function ContactForm() {
 
   return (
     <form className="form" action={ENDPOINT} method="POST" onSubmit={onSubmit}>
+      {DEMO && (
+        <p className="demo">Live demo: sending is turned off here. Deploy your own copy with your W3Relay access key to receive messages.</p>
+      )}
       <input type="hidden" name="access_key" value={accessKey} />
       <input type="hidden" name="subject" value="New message from {site}" />
       <input type="hidden" name="from_name" value="Website contact form" />
